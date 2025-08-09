@@ -1,6 +1,6 @@
-out/
-*.log
 .DS_Store
 .vscode/
-**/__pycache__
-overrides.py
+.direnv/
+
+# Added by cargo
+/target
