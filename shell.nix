@@ -1,5 +1,5 @@
 {
-  pkgs ? import <nixpkgs> { },
+  pkgs ? import <nixos-unstable> { },
   pre-commit-check ? null,
 }:
 pkgs.mkShell {
@@ -8,9 +8,13 @@ pkgs.mkShell {
   buildInputs =
     with pkgs;
     [
+      # Rust
       rust-analyzer
       rustfmt
       clippy
+
+      # Sqlite client
+      litecli
     ]
     ++ pkgs.lib.optionals (pkgs.stdenv.isLinux) [
       chromium

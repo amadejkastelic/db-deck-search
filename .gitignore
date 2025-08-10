@@ -2,6 +2,7 @@
 .vscode/
 .direnv/
 .pre-commit-config.yaml
+deck_cache.db
 
 # Added by cargo
 /target
