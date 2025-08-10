@@ -7,7 +7,6 @@ edition = "2024"
 eframe = "0.32.0"
 egui = "0.32.0"
 env_logger = "0.11.8"
-headless_chrome = { version = "1.0.17", features = ["fetch"] }
 log = "0.4.27"
 once_cell = "1.21.3"
 reqwest = { version = "0.12.22", features = ["json", "cookies"] }
@@ -15,4 +14,5 @@ rusqlite = { version = "0.37.0", features = ["bundled"] }
 serde = { version = "1.0.219", features = ["derive"] }
 serde_json = "1.0.142"
 tokio = { version = "1.47.1", features = ["full"] }
+urlencoding = "2.1"
 webbrowser = "1.0.5"

@@ -3,6 +3,7 @@ mod cache;
 mod duelingbook;
 mod models;
 mod ui;
+mod ygopro;
 
 use ui::DeckSearchApp;
 

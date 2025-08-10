@@ -20,6 +20,7 @@ pub enum SearchMessage {
 pub struct CardSuggestion {
     pub name: String,
     pub id: Option<u32>,
+    pub image_url: Option<String>,
 }
 
 // API Response structs

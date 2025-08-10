@@ -1,28 +1,37 @@
 use crate::models::CardSuggestion;
-use reqwest;
+use crate::ygopro::YgoProApiClient;
 
 pub struct CardApi {
-    client: reqwest::Client,
+    ygopro_client: YgoProApiClient,
 }
 
 impl CardApi {
     pub fn new() -> Self {
         Self {
-            client: reqwest::Client::new(),
+            ygopro_client: YgoProApiClient::new(),
         }
     }
 
-    // Placeholder for card autocomplete API - need API docs to implement
     pub async fn search_cards(&self, query: &str) -> Result<Vec<CardSuggestion>, String> {
-        // TODO: Implement once API docs are provided
-        // For now, return empty results
-        Ok(vec![])
+        let cards = self.ygopro_client.search_cards(query).await?;
+
+        let suggestions = cards
+            .into_iter()
+            .map(|card| CardSuggestion {
+                name: card.name,
+                id: Some(card.id),
+                image_url: card
+                    .card_images
+                    .first()
+                    .map(|img| img.image_url_small.clone()),
+            })
+            .collect();
+
+        Ok(suggestions)
     }
 
-    // Helper to validate card names against API
     pub async fn validate_card_name(&self, card_name: &str) -> Result<bool, String> {
-        // TODO: Implement card validation
-        // For now, assume all card names are valid
-        Ok(true)
+        let results = self.search_cards(card_name).await?;
+        Ok(!results.is_empty())
     }
 }

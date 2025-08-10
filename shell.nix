@@ -5,19 +5,14 @@
 pkgs.mkShell {
   RUST_SRC_PATH = "${pkgs.rust.packages.stable.rustPlatform.rustLibSrc}";
   inputsFrom = [ (pkgs.callPackage ./nix/default.nix { }) ];
-  buildInputs =
-    with pkgs;
-    [
-      # Rust
-      rust-analyzer
-      rustfmt
-      clippy
+  buildInputs = with pkgs; [
+    # Rust
+    rust-analyzer
+    rustfmt
+    clippy
 
-      # Sqlite client
-      litecli
-    ]
-    ++ pkgs.lib.optionals (pkgs.stdenv.isLinux) [
-      chromium
-    ];
+    # Sqlite client
+    litecli
+  ];
   shellHook = if pre-commit-check != null then pre-commit-check.shellHook else "";
 }
