@@ -16,6 +16,18 @@ pub enum SearchMessage {
     Complete,
 }
 
+#[derive(Debug)]
+pub enum CardSuggestionMessage {
+    Suggestions(usize, Vec<CardSuggestion>), // input_index, suggestions
+    Error(String),
+}
+
+#[derive(Debug)]
+pub enum ImageMessage {
+    ImageLoaded(String, Vec<u8>), // url, image_bytes
+    ImageError(String),
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CardSuggestion {
     pub name: String,

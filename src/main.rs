@@ -1,4 +1,3 @@
-mod api;
 mod cache;
 mod duelingbook;
 mod models;

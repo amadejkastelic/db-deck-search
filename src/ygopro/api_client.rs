@@ -21,6 +21,7 @@ pub struct CardImage {
     pub image_url_small: String,
 }
 
+#[derive(Clone)]
 pub struct YgoProApiClient {
     client: reqwest::Client,
     base_url: String,
